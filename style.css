@@ -2072,7 +2072,7 @@ body.light-mode .project-box-wrapper.project-card-active .cta::before {
 
 #backtotopbutton {
     position: fixed;
-    right: 10px;
+    left: 10px;
     bottom: 0;
     flex-direction: column;
     align-items: center;
@@ -2449,6 +2449,13 @@ footer {
         align-items: center;
         justify-content: space-between;
         pointer-events: auto
+    }
+
+    /* AOS's [data-aos].aos-animate rule re-enables pointer-events on the
+       hamburger overlay, so it swallows taps meant for the navbar toggles.
+       The id selector wins the cascade and keeps the bar click-through. */
+    #hamburger {
+        pointer-events: none
     }
 
     #burger-bar1,
