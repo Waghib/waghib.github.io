@@ -41,10 +41,12 @@
   <!-- stylesheet -->
   <link rel="stylesheet" href="style.css?v=20260607-tech-icons-v2">
 
-  <!-- aos cdn -->
-  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" media="print" onload="this.media='all'">
+  <!-- aos cdn - version pinned, do not use @next (unpinned prerelease) -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" media="print" onload="this.media='all'"
+    integrity="sha384-/rJKQnzOkEo+daG0jMjU1IwwY9unxt1NBw3Ef2fmOJ3PW/TfAg2KXVoWwMZQZtw9" crossorigin="anonymous">
   <noscript>
-    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css"
+      integrity="sha384-/rJKQnzOkEo+daG0jMjU1IwwY9unxt1NBw3Ef2fmOJ3PW/TfAg2KXVoWwMZQZtw9" crossorigin="anonymous">
   </noscript>
 
   <!-- google fonts - load with display swap -->
@@ -53,6 +55,25 @@
 </head>
 
 <body class="body">
+  <!-- Applies the saved/system appearance before first paint to avoid a flash.
+       Keep the storage key in sync with setVisualMode() in main.js. -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("visual-mode");
+        var isLight = saved
+          ? saved === "light"
+          : window.matchMedia("(prefers-color-scheme: light)").matches;
+
+        if (isLight) {
+          document.body.classList.add("light-mode");
+          document.documentElement.style.colorScheme = "light";
+          document.querySelector('meta[name="theme-color"]').setAttribute("content", "#ece7e1");
+        }
+      } catch (e) { }
+    })();
+  </script>
+
   <audio loop="" id="audioPlayer" preload="none" style="display: none">
     <source src="src/mp3/preloader.mp3" type="audio/mp3" />
   </audio>
@@ -1137,7 +1158,9 @@
   <!-- footer ends here -->
 
   <script src="main.js?v=20260607-tech-icons-v2" defer></script>
-  <script src="https://unpkg.com/aos@next/dist/aos.js" defer></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer
+    integrity="sha384-n1AULnKdMJlK1oQCLNDL9qZsDgXtH6jRYFCpBtWFc+a9Yve0KSoMn575rk755NJZ"
+    crossorigin="anonymous"></script>
   <script>
     window.addEventListener('load', function () {
       if (window.AOS) {

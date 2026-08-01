@@ -28,7 +28,9 @@ function playpause() {
   }
 }
 
-function setVisualMode(isLightMode) {
+const VISUAL_MODE_KEY = "visual-mode";
+
+function setVisualMode(isLightMode, persist = true) {
   document.body.classList.toggle("light-mode", isLightMode);
   document.documentElement.style.colorScheme = isLightMode ? "light" : "dark";
 
@@ -58,10 +60,20 @@ function setVisualMode(isLightMode) {
   if (themeColorMeta) {
     themeColorMeta.setAttribute("content", isLightMode ? "#ece7e1" : "#000");
   }
+
+  if (persist) {
+    try {
+      localStorage.setItem(VISUAL_MODE_KEY, isLightMode ? "light" : "dark");
+    } catch (e) { }
+  }
 }
 
 function visualmode() {
   setVisualMode(!document.body.classList.contains("light-mode"));
+}
+
+function initVisualMode() {
+  setVisualMode(document.body.classList.contains("light-mode"), false);
 }
 
 function hamburgerMenu() {
@@ -425,6 +437,7 @@ document.addEventListener(
   false
 );
 
+initVisualMode();
 initFooterPupils();
 initCursor();
 initProjectCards();
