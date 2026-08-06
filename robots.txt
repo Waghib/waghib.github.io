@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://waghib.live/sitemap.xml
+Sitemap: https://waghib.com/sitemap.xml

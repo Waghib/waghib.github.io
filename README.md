@@ -1,49 +1,49 @@
-# 🚀 Welcome to My Portfolio
+# Waghib Ahmad — Portfolio
 
-[![Portfolio Status](https://img.shields.io/badge/Status-Active-success)](https://github.com/waghib/waghib.github.io)
+[![Live site](https://img.shields.io/badge/Live-waghib.com-success)](https://waghib.com)
 [![GitHub Last Commit](https://img.shields.io/github/last-commit/waghib/waghib.github.io)](https://github.com/waghib/waghib.github.io/commits/main)
 
-## 🎯 About This Site
+Personal portfolio of **Waghib Ahmad** — backend engineer working on scalable APIs,
+database performance, and AI-powered automation.
 
-This is my personal portfolio website where I showcase my work, skills, and journey in the world of technology. Built with modern web technologies and designed with a focus on user experience, this site serves as a digital representation of my professional identity.
+**Live:** [waghib.com](https://waghib.com)
 
-## 🛠️ Built With
+## Built With
 
-- HTML5
-- CSS3
-- JavaScript
-- GitHub Pages
+- HTML5 / CSS3 / vanilla JavaScript (no framework, no build step)
+- [AOS](https://michalsnik.github.io/aos/) 2.3.4 for scroll animations
+- Hosted on [Netlify](https://netlify.com), DNS via Cloudflare
 
-## ✨ Features
+## Running Locally
 
-- 📱 Fully Responsive Design
-- 🎨 Modern and Clean UI
-- ⚡ Fast Loading Performance
-- 🔍 SEO Friendly
-- 📊 Project Showcase
-- 📝 Skills & Experience Section
+```bash
+git clone https://github.com/waghib/waghib.github.io.git
+cd waghib.github.io
+python3 -m http.server 8000   # or: npx serve .
+```
 
-## 🚀 Quick Start
+Then open <http://localhost:8000>.
 
-To run this project locally:
+Opening `index.html` directly via `file://` also mostly works, but a local server is
+recommended so relative asset paths and the theme-preference script behave correctly.
 
-1. Clone the repository
-   ```bash
-   git clone https://github.com/waghib/waghib.github.io.git
-   ```
-2. Open `index.html` in your browser
+## Structure
 
-## 📫 Get in Touch
+```
+index.html      all page markup (single page)
+style.css       all styles, including light/dark theme variables
+main.js         theme toggle, nav, marquee, project cards, text rotation
+src/            images (webp/png), icons, svg, CV
+sitemap.xml     search engine sitemap
+robots.txt      crawler directives
+```
 
-Feel free to reach out if you'd like to:
-- Collaborate on a project
-- Discuss job opportunities
-- Just say hi!
+## Get in Touch
 
-## 📝 License
+- Email: waghibahmad30@gmail.com
+- LinkedIn: [waghibahmad](https://www.linkedin.com/in/waghibahmad/)
+- GitHub: [waghib](https://github.com/waghib)
 
-This project is open source and available under the [MIT License](LICENSE).
+## License
 
----
-Made with ❤️ by Waghib
-Last Updated: December 2026
+[MIT](LICENSE)
