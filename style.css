@@ -3257,28 +3257,6 @@ footer {
     color: var(--color-gray)
 }
 
-.footer-contact {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 14px;
-    font-family: fira code;
-    font-size: 1.35rem;
-    color: var(--color-gray)
-}
-
-.footer-contact a {
-    color: var(--color-light-blue);
-    text-decoration: none
-}
-
-.footer-contact a:hover,
-.footer-contact a:focus-visible {
-    text-decoration: underline
-}
-
 /* --- light mode --- */
 
 body.light-mode .contact-form {
@@ -3299,8 +3277,7 @@ body.light-mode .form-row select option {
     color: #000
 }
 
-body.light-mode .contact-meta a,
-body.light-mode .footer-contact a {
+body.light-mode .contact-meta a {
     color: #1d4ed8
 }
 
