@@ -96,10 +96,6 @@ function scrolltoTopfunction() {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function openURL() {
-  window.open("src/pdf/waghib_cv.pdf", "_blank", "noopener,noreferrer");
-}
-
 function updateActiveNav() {
   let currentSection = "";
 
@@ -373,7 +369,10 @@ const TxtRotate = function (el, toRotate, period) {
   this.el = el;
   this.loopNum = 0;
   this.period = parseInt(period, 10) || 2000;
-  this.txt = "";
+  // Resume from the server-rendered fallback text instead of wiping it and
+  // retyping from scratch, so there is no flash on load.
+  const initial = el.textContent.trim();
+  this.txt = toRotate.indexOf(initial) === 0 ? initial : "";
   this.isDeleting = false;
   this.tick();
 };
@@ -426,16 +425,6 @@ visualModeLabel?.addEventListener("keydown", (event) => {
   event.preventDefault();
   visualmode();
 });
-
-document.addEventListener(
-  "contextmenu",
-  (event) => {
-    if (event.target.nodeName === "IMG") {
-      event.preventDefault();
-    }
-  },
-  false
-);
 
 initVisualMode();
 initFooterPupils();

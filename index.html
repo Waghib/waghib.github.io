@@ -16,31 +16,92 @@
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#000" />
   <meta name="description"
-    content="Waghib Ahmad | Portfolio, Visit and know about me & my projects. I value simple content structure, clean design patterns, and thoughtful interactions." />
-  <meta name="keywords"
-    content="Waghib Ahmad,Waghib Ahmad portfolio,Waghib Ahmad Portfolio,Waghibahmad,Waghib Ahmad site,Waghib Ahmad Site,Waghib Ahmad me,Waghib Ahmad web,Waghib Ahmad github,waghibahmad site,waghibhamad uiverse,uiverse,Waghib Ahmad uiverse,Waghib Ahmad frontend developer,frontend developer,Waghib Ahmad jaipur,waghib ahmad" />
+    content="Waghib Ahmad is a backend engineer building scalable REST APIs, database-heavy systems, and AI-powered automation with Node.js, FastAPI and PostgreSQL. See projects, experience and contact details." />
   <meta name="author" content="Waghib Ahmad" />
   <link rel="canonical" href="https://waghib.com/" />
 
   <meta property="og:type" content="profile" />
   <meta property="og:url" content="https://waghib.com/" />
   <meta property="og:site_name" content="Waghib Ahmad" />
-  <meta property="og:title" content="Waghib Ahmad | Portfolio" />
+  <meta property="og:title" content="Waghib Ahmad | Backend Engineer" />
   <meta property="og:description"
-    content="Hi! My name is Waghib. I'm a web developer. Visit and know about me & my projects/designs. I value simple content structure, clean design patterns, and thoughtful interactions." />
+    content="Backend engineer building scalable REST APIs, database-heavy systems, and AI-powered automation with Node.js, FastAPI and PostgreSQL." />
   <meta property="og:image" content="https://waghib.com/src/png/preview-card.png" />
   <meta property="og:image:width" content="1278" />
   <meta property="og:image:height" content="610" />
   <meta property="og:image:alt" content="Waghib Ahmad - Backend Engineer" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Waghib Ahmad | Portfolio" />
+  <meta name="twitter:title" content="Waghib Ahmad | Backend Engineer" />
   <meta name="twitter:description"
-    content="Hi! My name is Waghib. I'm a web developer. Visit and know about me & my projects/designs. I value simple content structure, clean design patterns, and thoughtful interactions." />
+    content="Backend engineer building scalable REST APIs, database-heavy systems, and AI-powered automation with Node.js, FastAPI and PostgreSQL." />
   <meta name="twitter:image" content="https://waghib.com/src/png/preview-card.png" />
   <meta name="twitter:image:alt" content="Waghib Ahmad - Backend Engineer" />
-  <title>Waghib Ahmad | Portfolio</title>
-  <link rel="icon" type="image/x-icon" href="src/png/main-favicon.png" />
+  <title>Waghib Ahmad | Backend Engineer</title>
+
+  <!-- Favicon. Google needs a square icon on a stable URL to show it in search
+       results, so keep these paths unchanged across deploys. -->
+  <link rel="icon" type="image/png" sizes="200x200" href="/src/png/main-favicon.png" />
+  <link rel="apple-touch-icon" href="/src/png/main-favicon.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://waghib.com/#person",
+        "name": "Waghib Ahmad",
+        "alternateName": ["Waghibahmad", "Waghib"],
+        "url": "https://waghib.com/",
+        "image": "https://waghib.com/src/webp/about-me-img1.webp",
+        "jobTitle": "Backend Engineer",
+        "description": "Backend engineer building scalable REST APIs, database-heavy systems, and AI-powered automation with Node.js, FastAPI and PostgreSQL.",
+        "email": "mailto:waghibahmad30@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Lahore",
+          "addressCountry": "PK"
+        },
+        "worksFor": {
+          "@type": "Organization",
+          "name": "LAB23 Technologies"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "National University of Computer and Emerging Sciences (FAST-NUCES)"
+        },
+        "knowsAbout": [
+          "Node.js", "Express.js", "FastAPI", "Python", "TypeScript",
+          "PostgreSQL", "MongoDB", "REST API design", "Database optimisation",
+          "Docker", "AWS", "AI automation"
+        ],
+        "sameAs": [
+          "https://github.com/waghib",
+          "https://www.linkedin.com/in/waghibahmad/"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://waghib.com/#website",
+        "url": "https://waghib.com/",
+        "name": "Waghib Ahmad",
+        "description": "Portfolio of Waghib Ahmad, backend engineer.",
+        "publisher": { "@id": "https://waghib.com/#person" },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://waghib.com/#webpage",
+        "url": "https://waghib.com/",
+        "name": "Waghib Ahmad | Backend Engineer",
+        "isPartOf": { "@id": "https://waghib.com/#website" },
+        "about": { "@id": "https://waghib.com/#person" },
+        "mainEntity": { "@id": "https://waghib.com/#person" }
+      }
+    ]
+  }
+  </script>
 
   <!-- stylesheet -->
   <link rel="stylesheet" href="style.css?v=20260607-tech-icons-v2">
@@ -227,8 +288,11 @@
         <article id="work" data-aos="fade-up" data-aos-delay="400">
           <h1>
             I'm a
+            <!-- Static fallback text is the crawled/first-paint content; TxtRotate
+                 replaces it once main.js runs. Keep the first data-rotate entry in
+                 sync with this span so there is no visible swap on load. -->
             <span class="txt-rotate" data-period="2000"
-              data-rotate='[ "Software Engineer.","Technology Enthusiast.","Full-Stack developer."]'></span>
+              data-rotate='[ "Backend Engineer.","API &amp; Database Specialist.","Full-Stack Developer."]'>Backend Engineer.</span>
           </h1>
         </article>
         <div class="contact-btn-div" data-aos="fade-up" data-aos-delay="800">
@@ -263,17 +327,20 @@
               authentication, reliable integrations, and measurable impact for real users and businesses.
             </p>
             <br />
-            <!-- Resume button -->
-            <button class="resume-btn" id="resume-btn" onclick="openURL()">
+            <!-- Resume link. A real <a> so it is crawlable, middle-clickable and
+                 keyboard-operable; the label stays visible instead of hover-only. -->
+            <a class="resume-btn" id="resume-btn" href="src/pdf/waghib_cv.pdf" target="_blank"
+              rel="noopener noreferrer" download="Waghib-Ahmad-Backend-Engineer.pdf"
+              aria-label="Download resume as PDF">
               <div class="sign">
-                <svg viewBox="0 0 640 512">
+                <svg viewBox="0 0 640 512" aria-hidden="true">
                   <path
                     d="M144 480C64.5 480 0 415.5 0 336c0-62.8 40.2-116.2 96.2-135.9c-.1-2.7-.2-5.4-.2-8.1c0-88.4 71.6-160 160-160c59.3 0 111 32.2 138.7 80.2C409.9 102 428.3 96 448 96c53 0 96 43 96 96c0 12.2-2.3 23.8-6.4 34.6C596 238.4 640 290.1 640 352c0 70.7-57.3 128-128 128H144zm79-167l80 80c9.4 9.4 24.6 9.4 33.9 0l80-80c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-39 39V184c0-13.3-10.7-24-24-24s-24 10.7-24 24V318.1l-39-39c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9z" />
                 </svg>
               </div>
 
               <div class="text">Resume</div>
-            </button>
+            </a>
           </div>
 
           <div class="dp" data-aos="fade-up">

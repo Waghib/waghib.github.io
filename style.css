@@ -60,19 +60,40 @@ footer {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
-    user-select: none;
     -webkit-tap-highlight-color: transparent
 }
 
+/* Text stays selectable so visitors can copy the email address, job titles,
+   and project details. Only decorative/interactive chrome opts out. */
+.jello,
+.cursor-inner,
+.cursor-outer,
+.burger-bar,
+.tech-stack-logo,
+.footer-avatar-img,
+.footer-avatar-face,
+.blob,
+.footer-blob,
+.nav-toggle-control label,
+#nav-avatar {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none
+}
+
 ::selection {
-    background-color: transparent
+    background-color: var(--color-light-purple);
+    color: #fff
 }
 
 ::-moz-selection {
-    background: 0 0
+    background-color: var(--color-light-purple);
+    color: #fff
+}
+
+/* Anchor targets clear the fixed navbar (~115px tall). */
+section[id] {
+    scroll-margin-top: 130px
 }
 
 html {
@@ -855,14 +876,19 @@ noscript {
     transform: translateY(-7px) translateX(-7px)
 }
 
+/* Always-labelled: the CV is a primary conversion asset, so the wording must be
+   readable at rest (hover-only labels never appear on touch devices). */
 .resume-btn {
     margin-top: 25px;
-    justify-content: flex-start;
-    width: 45px;
+    justify-content: center;
+    gap: 10px;
+    width: fit-content;
     height: 45px;
+    padding: 0 22px;
     border: none;
-    border-radius: 50%;
+    border-radius: 40px;
     cursor: pointer;
+    text-decoration: none;
     box-shadow: 2px 2px 10px rgba(0, 0, 0, .199);
     background: linear-gradient(82.3deg, #965de9 10.8%, #6358ee 94.3%);
     position: relative
@@ -879,13 +905,12 @@ noscript {
 }
 
 .dp::after,
-.dp::before,
-.text {
+.dp::before {
     position: absolute
 }
 
 .sign {
-    width: 100%;
+    width: auto;
     justify-content: center
 }
 
@@ -894,31 +919,20 @@ noscript {
 }
 
 .text {
-    right: 0;
-    width: 0%;
-    opacity: 0;
-    font-size: 1em;
+    position: static;
+    width: auto;
+    opacity: 1;
+    color: #fff;
+    white-space: nowrap;
+    font-size: 1.5rem;
     font-weight: 600;
     transition-duration: .3s
 }
 
 .resume-btn:hover {
-    width: 130px;
-    border-radius: 40px;
+    transform: translateY(-2px);
+    box-shadow: 2px 6px 16px rgba(0, 0, 0, .3);
     transition-duration: .3s
-}
-
-.resume-btn:hover .sign {
-    width: 30%;
-    transition-duration: .3s;
-    padding-left: 20px
-}
-
-.resume-btn:hover .text {
-    opacity: 1;
-    width: 70%;
-    transition-duration: .3s;
-    padding-right: 10px
 }
 
 .dp,
@@ -1562,7 +1576,9 @@ body.light-mode .project-scroll-stack .project-box {
 
 .project-box {
     width: 100%;
-    height: 330px;
+    /* min-height, not height: cards must grow to fit their tech tags and CTA row
+       instead of clipping them via the overflow:hidden below. */
+    min-height: 330px;
     display: grid;
     grid-template-columns: minmax(260px, .95fr) minmax(320px, 1.05fr);
     transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease, background .3s ease;
@@ -1733,7 +1749,7 @@ body.light-mode .project-box-wrapper.project-card-active .ProjectHeading {
 }
 
 .ProjectDescription {
-    color: gray;
+    color: #a9a9b8;
     font-size: 1.42rem;
     line-height: 1.25;
     font-weight: 400;
@@ -1781,11 +1797,11 @@ body.light-mode .project-box-wrapper.project-card-active .ProjectDescription {
 }
 
 .tech-tag {
-    padding: .2rem .6rem;
+    padding: .45rem .9rem;
     border-radius: 16px;
     background: rgba(128, 0, 255, .2);
     color: #fff;
-    font-size: .8rem;
+    font-size: 1.2rem;
     transition: all .3s ease;
     font-family: "fira code", monospace;
     border: 1px solid rgba(128, 0, 255, .3)
@@ -1853,8 +1869,8 @@ body.light-mode .tech-tag:hover {
 
 .project-box .tech-tag {
     max-width: 100%;
-    padding: .28rem .65rem !important;
-    font-size: .95rem !important;
+    padding: .4rem .8rem !important;
+    font-size: 1.25rem !important;
     line-height: 1.25;
     white-space: normal;
     overflow-wrap: anywhere;
@@ -2833,8 +2849,10 @@ footer {
         padding: .65rem !important
     }
 
+    /* Root font-size drops to 50%/45%/42% at these widths, so this needs a
+       larger rem value than desktop just to land on a readable ~11px. */
     .project-box .tech-tag {
-        font-size: .82rem !important
+        font-size: 1.6rem !important
     }
 
     .project-buttons {
