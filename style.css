@@ -702,14 +702,25 @@ noscript {
     margin: 0 auto;
   }
 
+  /* Fira Code is monospace, so the longest phrase has a predictable width of
+     ~0.6em per character. Sizing against the viewport keeps "I'm a <phrase>"
+     on a single line at every width; min() caps it on large screens. */
   #work h1 {
-    font-size: 0.5em;
+    font-size: min(4.5rem, 3vw);
     font-family: fira code;
-     /* adjust as needed */
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.42em;
+    white-space: nowrap;
+    line-height: 1.2;
   }
-  
+
   #work .txt-rotate {
-    font-size: 1em; /* adjust as needed */
+    font-size: 1em;
+    display: inline-block;
+    margin: 0;
+    min-height: 1.2em;
   }
 
 #work{
@@ -3037,17 +3048,6 @@ footer {
    CONTACT SECTION
    ============================================================ */
 
-.hero-availability {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 22px;
-    font-family: fira code;
-    font-size: 1.45rem;
-    color: var(--color-ddd-color);
-    letter-spacing: .01em
-}
-
 .availability-dot {
     width: 9px;
     height: 9px;
@@ -3104,41 +3104,35 @@ footer {
     max-width: 46rem
 }
 
-.contact-facts {
-    margin: 32px 0 28px;
-    display: grid;
-    gap: 18px
+.contact-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 22px 0 26px;
+    font-size: 1.5rem
 }
 
-.contact-facts dt {
-    font-family: fira code;
-    font-size: 1.2rem;
-    text-transform: uppercase;
-    letter-spacing: .08em;
-    color: #caa7ff;
-    margin-bottom: 5px
-}
-
-.contact-facts dd {
-    font-size: 1.55rem;
-    color: var(--color-white)
-}
-
-.contact-facts dd span {
-    color: var(--color-gray);
-    font-size: 1.35rem
-}
-
-.contact-facts dd a {
+.contact-meta a {
     color: var(--color-light-blue);
     text-decoration: none;
+    width: fit-content;
     border-bottom: 1px solid transparent;
     transition: border-color .2s ease
 }
 
-.contact-facts dd a:hover,
-.contact-facts dd a:focus-visible {
+.contact-meta a:hover,
+.contact-meta a:focus-visible {
     border-bottom-color: var(--color-light-blue)
+}
+
+.contact-meta span {
+    color: var(--color-gray);
+    font-size: 1.35rem
+}
+
+.optional {
+    color: var(--color-gray);
+    font-size: .9em
 }
 
 .contact-direct {
@@ -3301,17 +3295,12 @@ body.light-mode .form-row select option {
     color: #000
 }
 
-body.light-mode .contact-facts dt {
-    color: #6d28d9
-}
-
-body.light-mode .contact-facts dd a,
+body.light-mode .contact-meta a,
 body.light-mode .footer-contact a {
     color: #1d4ed8
 }
 
 body.light-mode .contact-copy,
-body.light-mode .hero-availability,
 body.light-mode .form-row label {
     color: #4b5563
 }
@@ -3347,11 +3336,6 @@ body.light-mode .contact-direct a {
 
     .contact-form {
         padding: 24px
-    }
-
-    .hero-availability {
-        font-size: 1.7rem;
-        flex-wrap: wrap
     }
 
     .contact-intro h3 {

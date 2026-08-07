@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
 
   <!-- Preload critical resources -->
-  <link rel="preload" href="main.js?v=20260607-tech-icons-v2" as="script">
+  <link rel="preload" href="main.js?v=20260808-contact" as="script">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="dns-prefetch" href="https://unpkg.com">
@@ -110,7 +110,7 @@
   </script>
 
   <!-- stylesheet -->
-  <link rel="stylesheet" href="style.css?v=20260607-tech-icons-v2">
+  <link rel="stylesheet" href="style.css?v=20260808-contact">
 
   <!-- aos cdn - version pinned, do not use @next (unpinned prerelease) -->
   <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" media="print" onload="this.media='all'"
@@ -304,7 +304,7 @@
 
         <article id="work" data-aos="fade-up" data-aos-delay="400">
           <h1>
-            I'm a
+            <span class="work-prefix">I'm a</span>
             <!-- Static fallback text is the crawled/first-paint content; TxtRotate
                  replaces it once main.js runs. Keep the first data-rotate entry in
                  sync with this span so there is no visible swap on load. -->
@@ -312,10 +312,6 @@
               data-rotate='[ "Backend Engineer.","API &amp; Database Specialist.","Full-Stack Developer."]'>Backend Engineer.</span>
           </h1>
         </article>
-        <p class="hero-availability" data-aos="fade-up" data-aos-delay="600">
-          <span class="availability-dot" aria-hidden="true"></span>
-          Available for freelance backend work &middot; Replies within 24h &middot; Lahore, PK (UTC+5)
-        </p>
 
         <div class="contact-btn-div" data-aos="fade-up" data-aos-delay="800">
           <a href="#contact" tabindex="-1">
@@ -1199,29 +1195,14 @@
             <h3>Tell me what you're building.</h3>
 
             <p class="contact-copy">
-              Slow API? Tangled database? A workflow your team still runs by hand? Send me the
-              short version and I'll tell you honestly whether I'm the right person for it &mdash;
-              and roughly what it would take.
+              Slow API, tangled database, or a workflow your team still runs by hand?
+              Send me the short version and I'll get back to you within 24 hours.
             </p>
 
-            <dl class="contact-facts">
-              <div>
-                <dt>Email</dt>
-                <dd><a href="mailto:waghibahmad30@gmail.com">waghibahmad30@gmail.com</a></dd>
-              </div>
-              <div>
-                <dt>Based in</dt>
-                <dd>Lahore, Pakistan &middot; UTC+5 <span>(overlaps EU mornings &amp; US mornings)</span></dd>
-              </div>
-              <div>
-                <dt>Response time</dt>
-                <dd>Within 24 hours, Monday to Saturday</dd>
-              </div>
-              <div>
-                <dt>Working in</dt>
-                <dd>English &middot; Urdu</dd>
-              </div>
-            </dl>
+            <p class="contact-meta">
+              <a href="mailto:waghibahmad30@gmail.com">waghibahmad30@gmail.com</a>
+              <span>Lahore, Pakistan &middot; UTC+5</span>
+            </p>
 
             <div class="contact-direct">
               <a href="https://www.linkedin.com/in/waghibahmad/" target="_blank" rel="me noopener noreferrer">
@@ -1258,18 +1239,7 @@
             </div>
 
             <div class="form-row">
-              <label for="contact-type">What do you need?</label>
-              <select id="contact-type" name="project_type">
-                <option>API design &amp; development</option>
-                <option>Performance &amp; database optimisation</option>
-                <option>AI / automation integration</option>
-                <option>Backend audit or rescue</option>
-                <option>Something else</option>
-              </select>
-            </div>
-
-            <div class="form-row">
-              <label for="contact-budget">Budget range</label>
+              <label for="contact-budget">Budget <span class="optional">(optional)</span></label>
               <select id="contact-budget" name="budget">
                 <option>Not sure yet</option>
                 <option>Under $2,000</option>
@@ -1280,13 +1250,13 @@
             </div>
 
             <div class="form-row">
-              <label for="contact-message">What are you building?</label>
+              <label for="contact-message">Message</label>
               <textarea id="contact-message" name="message" rows="5" required
-                placeholder="A couple of sentences is plenty. What's broken, or what needs building?"></textarea>
+                placeholder="A couple of sentences is plenty."></textarea>
             </div>
 
             <button type="submit" class="contact-submit">Send message</button>
-            <p class="form-note">I read every message myself and reply within 24 hours.</p>
+            <p class="form-note">No obligation &mdash; I'll tell you honestly if I'm not the right fit.</p>
           </form>
         </div>
       </div>
@@ -1366,7 +1336,7 @@
   </footer>
   <!-- footer ends here -->
 
-  <script src="main.js?v=20260607-tech-icons-v2" defer></script>
+  <script src="main.js?v=20260808-contact" defer></script>
   <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer
     integrity="sha384-n1AULnKdMJlK1oQCLNDL9qZsDgXtH6jRYFCpBtWFc+a9Yve0KSoMn575rk755NJZ"
     crossorigin="anonymous"></script>

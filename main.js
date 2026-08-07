@@ -96,6 +96,106 @@ function scrolltoTopfunction() {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+// Sections carry a large padding-top, so their top edge sits well above the
+// visible heading. Jumping to the raw anchor therefore parks the heading far
+// down the viewport with the previous section still showing. Aim at the heading
+// instead, offset by the fixed navbar.
+// getBoundingClientRect() includes the translateY that AOS applies before an
+// element animates in, which would make the target overshoot by the animation
+// distance. offsetTop ignores transforms, so accumulate it instead.
+function documentTop(element) {
+  let top = 0;
+  for (let node = element; node; node = node.offsetParent) {
+    top += node.offsetTop;
+  }
+  return top;
+}
+
+// Runs the callback once scrolling has stopped, or after a hard timeout.
+function onScrollSettled(callback) {
+  const started = performance.now();
+  let lastY = -1;
+  let stillFrames = 0;
+
+  const tick = () => {
+    const y = Math.round(window.scrollY);
+
+    if (y === lastY) {
+      stillFrames++;
+    } else {
+      stillFrames = 0;
+      lastY = y;
+    }
+
+    if (stillFrames >= 6 || performance.now() - started > 3000) {
+      callback();
+      return;
+    }
+
+    requestAnimationFrame(tick);
+  };
+
+  requestAnimationFrame(tick);
+}
+
+function scrollToSection(id) {
+  const section = document.getElementById(id);
+  if (!section) return;
+
+  if (id === "home") {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+
+  const navbar = document.getElementById("navbar");
+  const anchor = section.querySelector(".section-heading") || section;
+  const targetTop = () => {
+    const navHeight = navbar ? navbar.getBoundingClientRect().height : 0;
+    return Math.max(0, documentTop(anchor) - navHeight - 32);
+  };
+
+  window.scrollTo({ top: targetTop(), behavior: "smooth" });
+
+  // Lazy-loaded images further down carry no intrinsic size, so the page height
+  // changes while the scroll is still running and the heading drifts off mark.
+  // Re-measure once things stop moving and nudge back into place.
+  let attempts = 0;
+  const correct = () => {
+    if (attempts >= 3) return;
+    attempts++;
+
+    const target = targetTop();
+    if (Math.abs(window.scrollY - target) <= 4) return;
+
+    window.scrollTo({ top: target, behavior: "smooth" });
+    onScrollSettled(correct);
+  };
+
+  onScrollSettled(correct);
+}
+
+function initAnchorLinks() {
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const id = link.getAttribute("href").slice(1);
+      if (!id || !document.getElementById(id)) return;
+
+      event.preventDefault();
+      // Let the mobile menu close (it unlocks body scrolling) before scrolling.
+      requestAnimationFrame(() => scrollToSection(id));
+      history.pushState(null, "", `#${id}`);
+    });
+  });
+
+  // Same correction when the page is opened directly on an anchor.
+  if (window.location.hash.length > 1) {
+    const id = window.location.hash.slice(1);
+    window.addEventListener("load", () => {
+      setTimeout(() => scrollToSection(id), 120);
+    });
+  }
+}
+
 function updateActiveNav() {
   let currentSection = "";
 
@@ -427,6 +527,7 @@ visualModeLabel?.addEventListener("keydown", (event) => {
 });
 
 initVisualMode();
+initAnchorLinks();
 initFooterPupils();
 initCursor();
 initProjectCards();
