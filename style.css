@@ -710,7 +710,11 @@ noscript {
     font-family: fira code;
     display: flex;
     flex-direction: row;
-    align-items: baseline;
+    /* Not baseline: when the typewriter empties the span, flexbox synthesises its
+       baseline from the bottom margin edge, which grows the row and makes the
+       vertically-centred hero jump. Both spans share a font-size and line-height,
+       so flex-start aligns them identically without that side effect. */
+    align-items: flex-start;
     gap: 0.42em;
     white-space: nowrap;
     line-height: 1.2;
