@@ -39,10 +39,12 @@
   <meta name="twitter:image:alt" content="Waghib Ahmad - Backend Engineer" />
   <title>Waghib Ahmad | Backend Engineer</title>
 
-  <!-- Favicon. Google needs a square icon on a stable URL to show it in search
-       results, so keep these paths unchanged across deploys. -->
-  <link rel="icon" type="image/png" sizes="200x200" href="/src/png/main-favicon.png" />
-  <link rel="apple-touch-icon" href="/src/png/main-favicon.png" />
+  <!-- Favicon. Google shows the icon beside the search result only if it can crawl
+       a square icon at a stable URL, and prefers sizes that are multiples of 48px.
+       Keep these paths unchanged across deploys or the icon drops out of results. -->
+  <link rel="icon" type="image/png" sizes="48x48" href="/src/png/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/src/png/favicon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="/src/png/favicon-192.png" />
 
   <script type="application/ld+json">
   {
