@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#000" />
+  <title>Message sent | Waghib Ahmad</title>
+  <link rel="canonical" href="https://waghib.com/thanks" />
+
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/src/png/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/src/png/favicon-192.png" />
+
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" />
+
+  <style>
+    .thanks-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center
+    }
+
+    .thanks-card {
+      max-width: 56rem
+    }
+
+    .thanks-tick {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(52, 211, 153, .12);
+      border: 1px solid rgba(52, 211, 153, .35);
+      font-size: 3rem;
+      color: #34d399
+    }
+
+    .thanks-card h1 {
+      font-size: 3.6rem;
+      color: var(--color-white);
+      margin-bottom: 16px
+    }
+
+    .thanks-card p {
+      font-size: 1.7rem;
+      line-height: 1.6;
+      color: var(--color-ddd-color);
+      margin-bottom: 12px
+    }
+
+    .thanks-meta {
+      font-family: fira code;
+      font-size: 1.35rem;
+      color: var(--color-gray);
+      margin: 26px 0 32px
+    }
+
+    .thanks-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center
+    }
+
+    .thanks-actions a {
+      padding: 12px 24px;
+      border-radius: 40px;
+      font-family: fira code;
+      font-size: 1.4rem;
+      text-decoration: none;
+      color: var(--color-white);
+      border: 1px solid var(--tech-stack-box-border-color);
+      background-color: var(--tech-stack-box-first-color);
+      transition: border-color .24s ease, transform .24s ease
+    }
+
+    .thanks-actions a.primary {
+      border-color: transparent;
+      color: #fff;
+      background: linear-gradient(82.3deg, #965de9 10.8%, #6358ee 94.3%)
+    }
+
+    .thanks-actions a:hover {
+      transform: translateY(-2px);
+      border-color: var(--color-purple)
+    }
+
+    body.light-mode .thanks-actions a:not(.primary) {
+      background-color: #fff;
+      border-color: rgba(107, 197, 248, .38)
+    }
+  </style>
+</head>
+
+<body class="body">
+  <script>
+    // Match the appearance chosen on the main page before first paint.
+    (function () {
+      try {
+        var saved = localStorage.getItem("visual-mode");
+        var isLight = saved
+          ? saved === "light"
+          : window.matchMedia("(prefers-color-scheme: light)").matches;
+        if (isLight) {
+          document.body.classList.add("light-mode");
+          document.documentElement.style.colorScheme = "light";
+          document.querySelector('meta[name="theme-color"]').setAttribute("content", "#ece7e1");
+        }
+      } catch (e) { }
+    })();
+  </script>
+
+  <main class="thanks-wrap">
+    <div class="thanks-card">
+      <div class="thanks-tick" aria-hidden="true">&check;</div>
+      <h1>Message sent.</h1>
+      <p>
+        Thanks for reaching out &mdash; it landed in my inbox and I read every message myself.
+      </p>
+      <p class="thanks-meta">
+        You'll hear back within 24 hours, Monday to Saturday.
+      </p>
+      <div class="thanks-actions">
+        <a class="primary" href="/">Back to the site</a>
+        <a href="https://www.linkedin.com/in/waghibahmad/" target="_blank" rel="me noopener noreferrer">
+          Connect on LinkedIn
+        </a>
+        <a href="https://github.com/waghib" target="_blank" rel="me noopener noreferrer">
+          See my GitHub
+        </a>
+      </div>
+    </div>
+  </main>
+</body>
+
+</html>
