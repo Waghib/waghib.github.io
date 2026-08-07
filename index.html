@@ -1224,6 +1224,11 @@
           <form class="contact-form" name="contact" method="POST" action="/thanks"
             data-netlify="true" netlify-honeypot="bot-field">
             <input type="hidden" name="form-name" value="contact" />
+            <!-- Netlify uses a submitted field named "subject" as the notification
+                 email subject, and it overrides the dashboard setting. The UI field
+                 only supports %{formName}/%{siteName}/%{submissionId}, so the
+                 sender's name has to be filled in here on submit (see main.js). -->
+            <input type="hidden" name="subject" value="New project enquiry from waghib.com" />
             <p class="hp-field">
               <label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
             </p>

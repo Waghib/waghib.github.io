@@ -96,13 +96,9 @@ function scrolltoTopfunction() {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-// Sections carry a large padding-top, so their top edge sits well above the
-// visible heading. Jumping to the raw anchor therefore parks the heading far
-// down the viewport with the previous section still showing. Aim at the heading
-// instead, offset by the fixed navbar.
 // getBoundingClientRect() includes the translateY that AOS applies before an
-// element animates in, which would make the target overshoot by the animation
-// distance. offsetTop ignores transforms, so accumulate it instead.
+// element animates in, which would make a scroll target overshoot by the
+// animation distance. offsetTop ignores transforms, so accumulate it instead.
 function documentTop(element) {
   let top = 0;
   for (let node = element; node; node = node.offsetParent) {
@@ -138,6 +134,10 @@ function onScrollSettled(callback) {
   requestAnimationFrame(tick);
 }
 
+// Sections carry a large padding-top, so their top edge sits well above the
+// visible heading. Jumping to the raw anchor therefore parks the heading far
+// down the viewport with the previous section still showing. Aim at the heading
+// instead, offset by the fixed navbar.
 function scrollToSection(id) {
   const section = document.getElementById(id);
   if (!section) return;
@@ -172,6 +172,25 @@ function scrollToSection(id) {
   };
 
   onScrollSettled(correct);
+}
+
+// Netlify's notification subject field cannot reference submitted values, so the
+// hidden "subject" input is filled in here instead. Falls back to the static
+// value already in the markup if this never runs.
+function initContactSubject() {
+  const form = document.querySelector("form.contact-form");
+  const subject = form?.querySelector('input[name="subject"]');
+  if (!form || !subject) return;
+
+  form.addEventListener("submit", () => {
+    const name = form.querySelector("#contact-name")?.value.trim();
+    const budget = form.querySelector("#contact-budget")?.value.trim();
+    if (!name) return;
+
+    subject.value = budget
+      ? `New project enquiry from ${name} (${budget})`
+      : `New project enquiry from ${name}`;
+  });
 }
 
 function initAnchorLinks() {
@@ -528,6 +547,7 @@ visualModeLabel?.addEventListener("keydown", (event) => {
 
 initVisualMode();
 initAnchorLinks();
+initContactSubject();
 initFooterPupils();
 initCursor();
 initProjectCards();
