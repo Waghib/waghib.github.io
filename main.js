@@ -14,6 +14,12 @@ const sections = document.querySelectorAll("section");
 const navItems = document.querySelectorAll(".navbar .navbar-tabs .navbar-tabs-ul li");
 const mobileNavItems = document.querySelectorAll(".mobiletogglemenu .mobile-navbar-tabs-ul li");
 
+// Set once Lenis is initialized (desktop pointer, no reduced-motion preference).
+// Everywhere else checks this instead of re-testing media queries, and falls
+// back to native scrolling when it's null so behaviour is unchanged for
+// touch/reduced-motion visitors or if the CDN script fails to load.
+let lenis = null;
+
 function playpause() {
   const soundSwitch = document.getElementById("switchforsound");
 
@@ -77,11 +83,20 @@ function initVisualMode() {
 }
 
 function hamburgerMenu() {
+  const opening = !document.body.classList.contains("stopscrolling");
   document.body.classList.toggle("stopscrolling");
   mobileToggleMenu?.classList.toggle("show-toggle-menu");
   burgerBars[0]?.classList.toggle("hamburger-animation1");
   burgerBars[1]?.classList.toggle("hamburger-animation2");
   burgerBars[2]?.classList.toggle("hamburger-animation3");
+
+  // body's overflow:hidden alone doesn't stop Lenis, which intercepts wheel
+  // input directly rather than relying on the page's own scroll container.
+  if (opening) {
+    lenis?.stop();
+  } else {
+    lenis?.start();
+  }
 }
 
 function hidemenubyli() {
@@ -90,10 +105,22 @@ function hidemenubyli() {
   burgerBars[0]?.classList.remove("hamburger-animation1");
   burgerBars[1]?.classList.remove("hamburger-animation2");
   burgerBars[2]?.classList.remove("hamburger-animation3");
+  lenis?.start();
+}
+
+// Routes through Lenis when it's active so programmatic jumps share the same
+// easing as wheel-driven scrolling, and fall back to native smooth-scroll
+// otherwise (touch, reduced motion, or the CDN script failing to load).
+function smoothScrollTo(top) {
+  if (lenis) {
+    lenis.scrollTo(top, { duration: 1.1 });
+  } else {
+    window.scrollTo({ top, behavior: "smooth" });
+  }
 }
 
 function scrolltoTopfunction() {
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  smoothScrollTo(0);
 }
 
 // getBoundingClientRect() includes the translateY that AOS applies before an
@@ -143,7 +170,7 @@ function scrollToSection(id) {
   if (!section) return;
 
   if (id === "home") {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    smoothScrollTo(0);
     return;
   }
 
@@ -154,7 +181,7 @@ function scrollToSection(id) {
     return Math.max(0, documentTop(anchor) - navHeight - 32);
   };
 
-  window.scrollTo({ top: targetTop(), behavior: "smooth" });
+  smoothScrollTo(targetTop());
 
   // Lazy-loaded images further down carry no intrinsic size, so the page height
   // changes while the scroll is still running and the heading drifts off mark.
@@ -167,7 +194,7 @@ function scrollToSection(id) {
     const target = targetTop();
     if (Math.abs(window.scrollY - target) <= 4) return;
 
-    window.scrollTo({ top: target, behavior: "smooth" });
+    smoothScrollTo(target);
     onScrollSettled(correct);
   };
 
@@ -253,6 +280,35 @@ function initPreloader() {
   }
 
   document.querySelector(".hey")?.classList.add("popup");
+}
+
+// Eased, momentum-style scrolling instead of the browser's instant jump.
+// Skipped for reduced-motion (eased scroll is a known vestibular trigger) and
+// for touch/coarse pointers: phones and tablets already have smooth native
+// momentum scrolling, and layering this on top typically fights it rather
+// than improving it. (pointer: fine) targets mouse/trackpad input specifically.
+function initLenis() {
+  if (typeof Lenis === "undefined") return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!window.matchMedia("(pointer: fine)").matches) return;
+
+  lenis = new Lenis({
+    duration: 1.1,
+    smoothWheel: true,
+    syncTouch: false,
+    autoRaf: true,
+  });
+
+  // Lenis owns the easing now; the CSS scroll-behavior:smooth on <html> would
+  // otherwise apply its own easing on top of Lenis's for anchor jumps and
+  // double up the motion.
+  document.documentElement.style.scrollBehavior = "auto";
+
+  // updateActiveNav()/updateBackToTopButton() read window.scrollY directly, so
+  // it doesn't matter which event calls them. This is the documented, reliable
+  // way to keep that logic driven under Lenis; the native listener registered
+  // below stays in place too as a harmless, idempotent fallback.
+  lenis.on("scroll", handleScroll);
 }
 
 function initFooterPupils() {
@@ -557,6 +613,7 @@ visualModeLabel?.addEventListener("keydown", (event) => {
 });
 
 initVisualMode();
+initLenis();
 initAnchorLinks();
 initContactSubject();
 initFooterPupils();

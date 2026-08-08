@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="dns-prefetch" href="https://unpkg.com">
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#000" />
@@ -1046,6 +1047,11 @@
   </footer>
   <!-- footer ends here -->
 
+  <!-- lenis smooth scroll - version pinned, do not use @latest. Must load and
+       execute before main.js (which calls initLenis() on startup). -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"
+    integrity="sha384-jqpi9VmOdhyLoLURgjCn7EpnG9BbnHW57ibIZoeaIU+erWDH3k8fQQg0xH2ySjnw"
+    crossorigin="anonymous" defer></script>
   <script src="main.js?v=20260808-contact" defer></script>
   <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer
     integrity="sha384-n1AULnKdMJlK1oQCLNDL9qZsDgXtH6jRYFCpBtWFc+a9Yve0KSoMn575rk755NJZ"
