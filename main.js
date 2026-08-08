@@ -481,6 +481,17 @@ function initProjectScrollStack() {
     card.classList.add("project-stack-card");
     card.style.setProperty("--project-stack-index", index + 1);
   });
+
+  // The last card needs somewhere to travel before its sticky range ends. Neither
+  // padding on the stack nor margin on the card extends that range, so append a
+  // real sibling box; without it the final card scrolls straight past the dock
+  // position and into the next section.
+  if (!stack.querySelector(":scope > .project-stack-runway")) {
+    const runway = document.createElement("div");
+    runway.className = "project-stack-runway";
+    runway.setAttribute("aria-hidden", "true");
+    stack.appendChild(runway);
+  }
 }
 
 const TxtRotate = function (el, toRotate, period) {

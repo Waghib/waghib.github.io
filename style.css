@@ -1558,8 +1558,13 @@ footer {
     gap: 0;
     --project-stack-top: clamp(128px, 16vh, 165px);
     --project-stack-gap: clamp(56px, 8vh, 92px);
+    /* Trailing runway for the final card, applied as a real spacer element (see
+       initProjectScrollStack). Neither padding on this container nor margin on the
+       card extends the last card's sticky constraint rect, so without an actual
+       sibling box after it the final card never docks like the others. */
+    --project-stack-runway: clamp(300px, 38vh, 440px);
     padding-top: clamp(48px, 8vh, 92px);
-    padding-bottom: clamp(260px, 34vh, 420px)
+    padding-bottom: 0
 }
 
 .cta:hover:before,
@@ -1578,6 +1583,12 @@ footer {
     margin-bottom: 0
 }
 
+.project-stack-runway {
+    flex-shrink: 0;
+    height: var(--project-stack-runway);
+    pointer-events: none
+}
+
 .project-scroll-stack .project-box {
     background-color: var(--tech-stack-box-first-color)
 }
@@ -1592,9 +1603,15 @@ body.light-mode .project-scroll-stack .project-box {
 
 .project-box {
     width: 100%;
-    /* min-height, not height: cards must grow to fit their tech tags and CTA row
-       instead of clipping them via the overflow:hidden below. */
-    min-height: 330px;
+    /* Fixed, not min-height: every card in the sticky stack docks at the same
+       top offset with increasing z-index, so a shorter card lets a taller one
+       underneath it peek out below its bottom edge. All cards must share one
+       height for the stack to look like a stack. rem, not px, so it scales
+       with the root font-size steps used at each breakpoint down to 768px,
+       where the stack effect (and this rule) is switched off. Sized to the
+       tallest current card (E-commerce, 9 tags + two buttons) with headroom;
+       re-check this value after editing any card's tags or description. */
+    height: 41rem;
     display: grid;
     grid-template-columns: minmax(260px, .95fr) minmax(320px, 1.05fr);
     transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease, background .3s ease;
@@ -2656,6 +2673,34 @@ footer {
         border-top-left-radius: 0;
         border-top-right-radius: 0
     }
+
+    /* .project-box switches to an auto-height column layout right above, so the
+       sticky stack must turn off at the same breakpoint. It used to switch off
+       at 768px instead, 230px later than the card layout itself — in that gap
+       every card was still position:sticky at a shared dock point while its
+       height was free to vary, so a shorter card let a taller one underneath
+       it show through below its bottom edge. */
+    .project-boxes-div {
+        padding: 34px 0;
+        gap: 26px
+    }
+
+    .project-boxes-div.project-scroll-stack {
+        padding-top: 36px;
+        padding-bottom: 36px;
+        gap: 26px
+    }
+
+    .project-stack-card {
+        position: relative;
+        top: auto;
+        margin-bottom: 0
+    }
+
+    /* Sticky docking is off below this width, so the spacer is unused space. */
+    .project-stack-runway {
+        display: none
+    }
 }
 
 @media screen and (max-width:768px) {
@@ -2749,28 +2794,17 @@ footer {
         padding: 12px
     }
 
-    .project-boxes-div {
-        padding: 34px 0;
-        gap: 26px
-    }
-
-    .project-boxes-div.project-scroll-stack {
-        padding-top: 36px;
-        padding-bottom: 36px;
-        gap: 26px
-    }
-
-    .project-stack-card {
-        position: relative;
-        top: auto;
-        margin-bottom: 0
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .project-boxes-div.project-scroll-stack {
         gap: 32px;
         padding: 36px 20px
+    }
+
+    /* Cards are static here, so the docking runway is just dead space. */
+    .project-stack-runway {
+        display: none
     }
 
     .project-stack-card {
@@ -3330,3 +3364,4 @@ body.light-mode .contact-direct a {
         font-size: 16px
     }
 }
+
