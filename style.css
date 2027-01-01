@@ -3366,10 +3366,80 @@ body.light-mode .contact-direct a {
 }
 
 /* Ask AI page */
+.ask-ai-body {
+    --ask-ai-height: max(460px, calc(100dvh - 163px));
+    --ask-ai-surface: #161623;
+    --ask-ai-surface-raised: #1d1d2c;
+    --ask-ai-border: #2d2d40;
+    --ask-ai-text: #f3f3f8;
+    --ask-ai-text-soft: #b0b0c3;
+    --ask-ai-text-faint: #8a8aa0
+}
+
+.ask-ai-body.light-mode {
+    --ask-ai-surface: #faf8f5;
+    --ask-ai-surface-raised: #f2eee8;
+    --ask-ai-border: #d9d2c9;
+    --ask-ai-text: #1f1f1f;
+    --ask-ai-text-soft: #5c5752;
+    --ask-ai-text-faint: #7a746d
+}
+
+/* Same purple glow as the home page */
+.ask-ai-body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(circle at 92% 45%, rgba(128, 0, 255, .22), transparent 48%)
+}
+
+.ask-ai-body.light-mode::before {
+    background: radial-gradient(circle at 92% 45%, rgba(128, 0, 255, .09), transparent 48%)
+}
+
+/* The card, aligned with the 80% wide navbar */
 .ask-ai-page {
     position: relative;
-    margin-top: 16px;
-    min-height: 480px
+    width: 80%;
+    margin: 24px auto;
+    min-height: var(--ask-ai-height);
+    overflow: hidden;
+    border: 1px solid var(--ask-ai-border);
+    border-radius: 24px;
+    background-color: var(--ask-ai-surface);
+    box-shadow: 0 20px 60px var(--color-shadowDark)
+}
+
+/* Zanderio's palette is fixed to light. Setting its variables on the host
+   element overrides the :host defaults inside its shadow root. */
+.ask-ai-body .zanderio-ai-view-host {
+    --z-primary: #8a55e6;
+    --z-bg: var(--ask-ai-surface);
+    --z-bg-muted: var(--ask-ai-surface-raised);
+    --z-border: var(--ask-ai-border);
+    --z-text: var(--ask-ai-text);
+    --z-text-secondary: var(--ask-ai-text-soft);
+    --z-text-disabled: var(--ask-ai-text-faint);
+    color-scheme: dark
+}
+
+.ask-ai-body.light-mode .zanderio-ai-view-host {
+    --z-primary: #7b4fd6;
+    color-scheme: light
+}
+
+@media screen and (max-width:768px) {
+    .ask-ai-body {
+        --ask-ai-height: max(440px, calc(100dvh - 143px))
+    }
+
+    .ask-ai-page {
+        width: calc(100% - 24px);
+        margin: 14px auto;
+        border-radius: 20px
+    }
 }
 
 .ask-ai-title {
@@ -3384,6 +3454,9 @@ body.light-mode .contact-direct a {
 .ask-ai-status {
     position: absolute;
     inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    background-color: var(--ask-ai-surface);
     display: flex;
     flex-direction: column;
     align-items: center;
