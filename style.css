@@ -340,7 +340,7 @@ noscript {
     display: flex;
     list-style: none;
     justify-content: flex-end;
-    gap: clamp(24px, 4vw, 56px);
+    gap: clamp(22px, 2.4vw, 48px);
     color: var(--color-white)
 }
 
@@ -2570,7 +2570,7 @@ footer {
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        gap: 70px;
+        gap: min(70px, 8vh);
         box-shadow: 0 0 30px rgba(0, 0, 0, .176)
     }
 
@@ -3365,3 +3365,90 @@ body.light-mode .contact-direct a {
     }
 }
 
+/* Ask AI page */
+.ask-ai-page {
+    position: relative;
+    margin-top: 16px;
+    min-height: 480px
+}
+
+.ask-ai-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap
+}
+
+.ask-ai-status {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 24px;
+    text-align: center;
+    font-size: 1.8rem;
+    line-height: 1.6;
+    color: var(--color-ddd-color)
+}
+
+.ask-ai-status[hidden],
+.ask-ai-actions[hidden] {
+    display: none
+}
+
+.ask-ai-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center
+}
+
+.ask-ai-actions a {
+    padding: 12px 24px;
+    border-radius: 40px;
+    border: 1px solid var(--tech-stack-box-border-color);
+    background-color: var(--tech-stack-box-first-color);
+    color: var(--color-white);
+    font-family: fira code;
+    font-size: 1.4rem;
+    text-decoration: none
+}
+
+.ask-ai-actions a.primary {
+    border-color: transparent;
+    color: #fff;
+    background: linear-gradient(82.3deg, #965de9 10.8%, #6358ee 94.3%)
+}
+
+/* Seven menu items need tighter spacing before the hamburger takes over at 998px */
+@media screen and (min-width:999px) and (max-width:1360px) {
+    .navbar-tabs-ul {
+        gap: 24px
+    }
+
+    .navbar-tabs-ul li {
+        font-size: 1.3rem
+    }
+}
+
+@media screen and (min-width:999px) and (max-width:1180px) {
+    .navbar-tabs-ul {
+        gap: 16px
+    }
+
+    .navbar-tabs-ul li {
+        font-size: 1.15rem
+    }
+
+    .activeThistab:before,
+    .navbar-tabs-ul li:hover:before {
+        width: 8px;
+        height: 8px;
+        left: -12px
+    }
+}
