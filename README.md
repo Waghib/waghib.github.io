@@ -3,7 +3,7 @@
 [![Live site](https://img.shields.io/badge/Live-waghib.com-success)](https://waghib.com)
 [![GitHub Last Commit](https://img.shields.io/github/last-commit/waghib/waghib.github.io)](https://github.com/waghib/waghib.github.io/commits/main)
 
-Personal portfolio of **Waghib Ahmad** — backend engineer working on scalable APIs,
+Personal portfolio of **Waghib Ahmad** — software engineer working on scalable APIs,
 database performance, and AI-powered automation.
 
 **Live:** [waghib.com](https://waghib.com)
