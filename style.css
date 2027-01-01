@@ -3367,7 +3367,7 @@ body.light-mode .contact-direct a {
 
 /* Ask AI page */
 .ask-ai-body {
-    --ask-ai-height: max(460px, calc(100dvh - 163px));
+    --ask-ai-height: max(430px, calc(100dvh - 163px));
     --ask-ai-surface: #161623;
     --ask-ai-surface-raised: #1d1d2c;
     --ask-ai-border: #2d2d40;
@@ -3523,5 +3523,52 @@ body.light-mode .contact-direct a {
         width: 8px;
         height: 8px;
         left: -12px
+    }
+}
+
+/* Browsers without dynamic viewport units */
+@supports not (height: 100dvh) {
+    .ask-ai-body {
+        --ask-ai-height: max(440px, calc(100vh - 163px))
+    }
+}
+
+/* Phones held sideways: fit all seven items in the open menu */
+@media screen and (max-width:998px) and (max-height:500px) {
+    .mobile-navbar-tabs-ul {
+        gap: 4vh
+    }
+}
+
+/* Short screens: slimmer navbar so the whole chat, including its message box,
+   stays on screen */
+@media screen and (max-height:500px) {
+    .ask-ai-body {
+        --ask-ai-height: max(230px, calc(100vh - 86px));
+        --ask-ai-height: max(230px, calc(100dvh - 86px))
+    }
+
+    .ask-ai-body header,
+    .ask-ai-body #hamburger {
+        height: 64px
+    }
+
+    .ask-ai-body .navbar,
+    .ask-ai-body .hamburgerbase {
+        height: 54px
+    }
+
+    .ask-ai-body .hamburgerbase {
+        padding: 0 20px
+    }
+
+    .ask-ai-page {
+        margin: 10px auto;
+        border-radius: 16px
+    }
+
+    .ask-ai-status {
+        gap: 14px;
+        padding: 12px
     }
 }

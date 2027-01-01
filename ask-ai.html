@@ -23,7 +23,7 @@
   <link rel="icon" type="image/png" sizes="48x48" href="/src/png/favicon-48.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/src/png/favicon-192.png" />
 
-  <link rel="stylesheet" href="/style.css?v=20270101-askai2" />
+  <link rel="stylesheet" href="/style.css?v=20270101-askai3" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" />
 </head>
 
@@ -289,7 +289,12 @@
           '#zanderio-root > [role="region"] { height: var(--ask-ai-height) !important; }' +
           '#zanderio-root > [role="region"] > div:first-child { padding: 14px 20px; background: var(--z-bg-muted); }' +
           '#zanderio-root > [role="region"] > div:first-child > span { font-family: "Fira Code", monospace; font-weight: 500; }' +
-          '#zanderio-root > [role="region"] > div:first-child > button { border-radius: 999px; padding: 7px 14px; }';
+          '#zanderio-root > [role="region"] > div:first-child > button { border-radius: 999px; padding: 7px 14px; }' +
+          // iOS zooms the page when a focused input is under 16px.
+          '@media (pointer: coarse) { #zanderio-root textarea, #zanderio-root input { font-size: 16px !important; } }' +
+          '@media (max-width: 359px) { #zanderio-root > [role="region"] > div:first-child { padding: 12px 14px; }' +
+          ' #zanderio-root > [role="region"] > div:first-child > span { font-size: 13px; } }' +
+          '@media (max-height: 500px) { #zanderio-root > [role="region"] > div:first-child { padding: 5px 16px; } }';
         host.shadowRoot.appendChild(style);
       }).observe(view, { childList: true });
 
