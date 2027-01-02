@@ -1,0 +1,3 @@
+# Serve the Zanderio chat script from this site. Some networks block
+# cdn.zanderio.ai, which stops the chatbot from loading there.
+/zanderio-loader.js  https://cdn.zanderio.ai/widget/loader.js  200

@@ -119,7 +119,16 @@ function smoothScrollTo(top) {
   }
 }
 
+// Goes up whenever the visitor scrolls, clicks or presses a key, or a new jump
+// starts. Section jumps compare it so they never pull the visitor back.
+let scrollIntent = 0;
+
+["wheel", "touchstart", "pointerdown", "keydown"].forEach((type) => {
+  window.addEventListener(type, () => { scrollIntent++; }, { passive: true, capture: true });
+});
+
 function scrolltoTopfunction() {
+  scrollIntent++;
   smoothScrollTo(0);
 }
 
@@ -169,6 +178,8 @@ function scrollToSection(id) {
   const section = document.getElementById(id);
   if (!section) return;
 
+  const intent = ++scrollIntent;
+
   if (id === "home") {
     smoothScrollTo(0);
     return;
@@ -177,8 +188,10 @@ function scrollToSection(id) {
   const navbar = document.getElementById("navbar");
   const anchor = section.querySelector(".section-heading") || section;
   const targetTop = () => {
-    const navHeight = navbar ? navbar.getBoundingClientRect().height : 0;
-    return Math.max(0, documentTop(anchor) - navHeight - 32);
+    // The bar floats below the top of the screen, so its bottom edge is what
+    // the heading has to clear, not its height.
+    const navBottom = navbar ? navbar.getBoundingClientRect().bottom : 0;
+    return Math.max(0, documentTop(anchor) - navBottom - 24);
   };
 
   smoothScrollTo(targetTop());
@@ -188,7 +201,7 @@ function scrollToSection(id) {
   // Re-measure once things stop moving and nudge back into place.
   let attempts = 0;
   const correct = () => {
-    if (attempts >= 3) return;
+    if (attempts >= 3 || intent !== scrollIntent) return;
     attempts++;
 
     const target = targetTop();
@@ -236,8 +249,11 @@ function initAnchorLinks() {
   // Same correction when the page is opened directly on an anchor.
   if (window.location.hash.length > 1) {
     const id = window.location.hash.slice(1);
+    const intent = scrollIntent;
     window.addEventListener("load", () => {
-      setTimeout(() => scrollToSection(id), 120);
+      setTimeout(() => {
+        if (intent === scrollIntent) scrollToSection(id);
+      }, 120);
     });
   }
 }
