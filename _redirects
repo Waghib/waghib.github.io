@@ -1,3 +1,6 @@
 # Serve the Zanderio chat script from this site. Some networks block
 # cdn.zanderio.ai, which stops the chatbot from loading there.
 /zanderio-loader.js  https://cdn.zanderio.ai/widget/loader.js  200
+
+# The chat agent's picture, for the same reason (see main.js).
+/zanderio-assets/*  https://cdn.zanderio.ai/assets/tnt_zjQfkI3ph5bzcdnrmzn3Ylom/:splat  200

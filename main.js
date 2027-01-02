@@ -45,14 +45,9 @@ function setVisualMode(isLightMode, persist = true) {
   });
 
   const profileImage = document.querySelector(".dp img");
-  const rotatingText = document.querySelector(".txt-rotate");
 
   if (profileImage) {
     profileImage.src = "src/webp/about-me-img1.webp";
-  }
-
-  if (rotatingText) {
-    rotatingText.style.color = isLightMode ? "#7B5CD1" : "#333";
   }
 
   if (visualModeSwitch) {
@@ -643,3 +638,34 @@ console.log(
   "%c Designed and Developed by Waghib Ahmad ",
   "background-image: linear-gradient(90deg,#8000ff,#6bc5f8); color: white;font-weight:900;font-size:1rem; padding:20px;"
 );
+
+// Keeps the copyright year current; the HTML holds a fallback.
+document.querySelectorAll(".footer-year").forEach((element) => {
+  element.textContent = new Date().getFullYear();
+});
+
+// Some networks block cdn.zanderio.ai, which leaves the chat agent without its
+// picture. The widget gets the picture's address from its "bootstrap" request,
+// so point that address at this site instead (proxied in _redirects). Must run
+// before the widget script loads.
+(function serveAgentPictureFromSite() {
+  const blocked = "https://cdn.zanderio.ai/assets/tnt_zjQfkI3ph5bzcdnrmzn3Ylom/";
+  const ours = `${window.location.origin}/zanderio-assets/`;
+  const originalFetch = window.fetch;
+
+  window.fetch = async function (...args) {
+    const response = await originalFetch.apply(this, args);
+    if (!response.ok || !response.url.endsWith("/v1/widget/bootstrap")) return response;
+
+    try {
+      const body = await response.clone().text();
+      return new Response(body.replaceAll(blocked, ours), {
+        status: response.status,
+        statusText: response.statusText,
+        headers: response.headers,
+      });
+    } catch (e) {
+      return response;
+    }
+  };
+})();

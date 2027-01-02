@@ -692,8 +692,8 @@ noscript {
 }
 
 .txt-rotate {
-    color: #000;
-    border-right: 0.08em solid #000;
+    color: #b794f6;
+    border-right: 0.08em solid currentColor;
     white-space: nowrap;
     overflow: hidden;
     margin: 0 auto;
@@ -728,8 +728,8 @@ noscript {
     margin-top: 1rem; /* adjust as needed */
 }
 
-  #work .txt-rotate {
-    color: #333; /* adjust as needed */
+  body.light-mode .txt-rotate {
+    color: #7B5CD1;
   }
 
 #backtotopbutton,
